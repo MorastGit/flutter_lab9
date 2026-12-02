@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'slot_machine.dart';
 
+
 void main() {
   runApp(
     MaterialApp(
@@ -25,7 +26,7 @@ void main() {
             },
           ),
         ),
-      ), // Scaffold
-    ), // MaterialApp
+      ), 
+    ), 
   );
 }
