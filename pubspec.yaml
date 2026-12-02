@@ -60,6 +60,7 @@ flutter:
     - assets/material/cherry.png
     - assets/material/lemon.png
     - assets/material/seven.png
+    - assets/mus/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

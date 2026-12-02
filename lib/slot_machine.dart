@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'slot_row.dart';
+import 'sound_service.dart';
 
 class SlotMachine extends StatefulWidget {
   const SlotMachine({super.key});
@@ -19,12 +20,22 @@ class _SlotMachineState extends State<SlotMachine> {
   var _isSpinning = false;
   var _isJackpot = false;
 
+
+  var _isMuted = SoundService.isMuted;
+
   final _random = Random();
 
   var _coins = 10;
   var _slot1 = _cherry;
   var _slot2 = _lemon;
   var _slot3 = _seven;
+
+  @override
+  void initState() {
+    super.initState();
+
+    SoundService.playBackgroundMusic();
+  }
 
   Future<String> _spinReel({
     required int totalTicks,
@@ -50,6 +61,8 @@ class _SlotMachineState extends State<SlotMachine> {
 
   Future<void> _spin() async {
     if (!mounted || _coins <= 0 || _isSpinning) return;
+
+    SoundService.playClick();
 
     setState(() {
       _isSpinning = true;
@@ -79,6 +92,15 @@ class _SlotMachineState extends State<SlotMachine> {
 
     await Future.delayed(const Duration(milliseconds: 300));
     if (!mounted) return;
+
+  
+    if (isJackpot) {
+      SoundService.playjackpot();
+    } else if (isWin) {
+      SoundService.playWin();
+    } else {
+      SoundService.playLose();
+    }
 
     setState(() {
       _isSpinning = false;
@@ -110,11 +132,27 @@ class _SlotMachineState extends State<SlotMachine> {
     });
   }
 
+  void _toggleMute() {
+    SoundService.toggleMute();
+    setState(() {
+      _isMuted = SoundService.isMuted;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
+        IconButton(
+          onPressed: _toggleMute,
+          icon: Icon(
+            _isMuted ? Icons.volume_off : Icons.volume_up,
+          ),
+          color: Colors.white,
+          iconSize: 32,
+          tooltip: _isMuted ? 'Включить звук' : 'Выключить звук',
+        ),
         Text(
           '💰 Монеты: $_coins',
           style: const TextStyle(
