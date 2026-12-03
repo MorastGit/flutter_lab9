@@ -25,7 +25,7 @@ class SlotRow extends StatelessWidget {
           const SizedBox(width: 16),
           Image.asset(slot3, width: 100, height: 100),
         ],
-      ), // Row
-    ); // FittedBox
+      ), 
+    ); 
   }
 }
