@@ -46,7 +46,7 @@ flutter run -d chrome
 ## 📦 Установка на Android
 
 Скачайте готовый APK:
-[app-release.apk](build/app/outputs/flutter-apk/app-release.apk)
+[перейти к файлу](app-release.apk)
 
 ## 🛠 Технологии
 
