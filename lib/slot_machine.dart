@@ -33,6 +33,7 @@ class _SlotMachineState extends State<SlotMachine> {
   @override
   void initState() {
     super.initState();
+    SoundService.init();
   }
 
   Future<String> _spinReel({
