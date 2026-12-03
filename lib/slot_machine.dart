@@ -33,8 +33,6 @@ class _SlotMachineState extends State<SlotMachine> {
   @override
   void initState() {
     super.initState();
-
-    SoundService.playBackgroundMusic();
   }
 
   Future<String> _spinReel({
@@ -62,7 +60,8 @@ class _SlotMachineState extends State<SlotMachine> {
   Future<void> _spin() async {
     if (!mounted || _coins <= 0 || _isSpinning) return;
 
-    SoundService.playClick();
+      await SoundService.startBgmAfterUserGesture();
+      SoundService.playClick();
 
     setState(() {
       _isSpinning = true;
@@ -95,7 +94,7 @@ class _SlotMachineState extends State<SlotMachine> {
 
   
     if (isJackpot) {
-      SoundService.playjackpot();
+      SoundService.playJackpot();
     } else if (isWin) {
       SoundService.playWin();
     } else {
